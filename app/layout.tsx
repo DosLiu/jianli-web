@@ -98,6 +98,7 @@ export const metadata: Metadata = {
     other: {
       "bytedance-verification-code": "vqeCIYnbw0MOJvgI9JR9",
       "shenma-site-verification": "0dbafde713781af63501b7dfe253a867_1798533356",
+      sogou_site_verification: "qfZmypXS2p",
     },
   },
 };
