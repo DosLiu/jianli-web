@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19191b"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+    <radialGradient id="glow6" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#19191b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g6)"/>
+  <rect width="800" height="1000" fill="url(#glow6)"/>
+  <text x="84" y="116" fill="#f9a8d4" font-family="monospace" font-size="20" letter-spacing="4">06 / OPERATING SYSTEM</text>
+  <g transform="translate(84, 195)">
+    <rect x="0" y="0" width="632" height="148" rx="22" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="36" y="64" fill="#f472b6" font-family="monospace" font-size="22" font-weight="700">01</text>
+    <text x="86" y="64" fill="#ffffff" font-family="Inter, sans-serif" font-size="30" font-weight="700">CONTENT STRATEGY</text>
+    <text x="86" y="106" fill="#a1a1aa" font-family="monospace" font-size="18">Rules · Benchmarks · Positioning</text>
+
+    <rect x="0" y="176" width="632" height="148" rx="22" fill="#ffffff" fill-opacity="0.08" stroke="#f472b6" stroke-opacity="0.45"/>
+    <text x="36" y="240" fill="#f472b6" font-family="monospace" font-size="22" font-weight="700">02</text>
+    <text x="86" y="240" fill="#ffffff" font-family="Inter, sans-serif" font-size="30" font-weight="700">AI PRODUCTION</text>
+    <text x="86" y="282" fill="#e4e4e7" font-family="monospace" font-size="18">GPT · AI Remix · Matrix Scale</text>
+
+    <rect x="0" y="352" width="632" height="148" rx="22" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.16"/>
+    <text x="36" y="416" fill="#f472b6" font-family="monospace" font-size="22" font-weight="700">03</text>
+    <text x="86" y="416" fill="#ffffff" font-family="Inter, sans-serif" font-size="30" font-weight="700">SOP CODIFICATION</text>
+    <text x="86" y="458" fill="#a1a1aa" font-family="monospace" font-size="18">Playbooks · Repeatable Delivery</text>
+  </g>
+</svg>

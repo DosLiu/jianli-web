@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 36">
+  <g fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left & right vertical pillars -->
+    <path d="M 4 6 V 30 M 32 6 V 30"/>
+    <!-- Primary intersecting diagonals (X / bow-tie frame) -->
+    <path d="M 4 6 L 32 30 M 32 6 L 4 30"/>
+    <!-- Lower chevron forming the center diamond -->
+    <path d="M 4 15.5 L 18 28 L 32 15.5"/>
+  </g>
+  <text x="40" y="25.5" fill="#1b1b1b" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20.5" font-weight="700">谋势文化传媒</text>
+</svg>

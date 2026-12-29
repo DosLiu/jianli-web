@@ -1,0 +1,437 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Authentic Tencent V-Post Green Badge (Route B: Pure HTML/SVG + CSS 3D)
+   Crisp native vector text, border separation on white page, spring physics.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.tbadge-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  min-height: 36rem;
+  padding-top: 0;
+  perspective: 1300px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+/* ── V-Post Green Woven Lanyard Strap ── */
+.tbadge-strap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: 24px;
+  height: 128px;
+  margin-left: -12px;
+  transform-origin: 50% 0%;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #007d3e 0%, #00a250 18%, #009b4d 82%, #007d3e 100%);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset -1px 0 0 rgba(0, 0, 0, 0.16),
+    0 6px 14px -4px rgba(0, 92, 45, 0.26);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tbadge-strap__weave {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 14px;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.06) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+.tbadge-strap__text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--font-sans), "Inter", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+}
+
+/* ── Pendulum Rig ── */
+.tbadge-rig {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 120px;
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+}
+
+/* ── Matte-Black Metal Clasp ── */
+.tbadge-clasp {
+  position: relative;
+  z-index: 5;
+  width: 50px;
+  height: 46px;
+  margin-bottom: -14px;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, 0.18));
+  pointer-events: none;
+}
+
+/* ── 3D Flippable PVC Badge Card (Real CR80 54:85.6 ratio) ── */
+.tbadge-card {
+  position: relative;
+  width: 274px;
+  height: 434px;
+  transform-style: preserve-3d;
+  cursor: grab;
+  outline: none;
+  border-radius: 15px;
+}
+
+.tbadge-stage[data-dragging="true"] .tbadge-card {
+  cursor: grabbing;
+}
+
+.tbadge-card:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 155, 77, 0.45);
+}
+
+/* ── Shared PVC Face Base (Crisp Border + Elevation for White Background) ── */
+.tbadge-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #ffffff;
+  /* Crisp outer card border so white portrait area never blends into white page */
+  border: 1.5px solid #d5dce6;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 24px 48px -18px rgba(15, 23, 42, 0.2),
+    0 8px 18px -8px rgba(15, 23, 42, 0.12),
+    0 1px 3px rgba(15, 23, 42, 0.08);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tbadge-face--front {
+  transform: translateZ(1px);
+}
+
+.tbadge-face--back {
+  transform: rotateY(180deg) translateZ(1px);
+  padding: 0;
+  background: #002b84;
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+.tbadge-back__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tbadge-slot--back {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.25);
+}
+
+/* ── Top Lanyard Punch Slot ── */
+.tbadge-slot {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  z-index: 6;
+  width: 34px;
+  height: 8px;
+  margin-left: -17px;
+  border-radius: 999px;
+  background: #eef1f5;
+  border: 1px solid #cbd3de;
+  box-shadow: inset 0 1.5px 2px rgba(15, 23, 42, 0.16);
+  pointer-events: none;
+}
+
+/* ── FRONT: Top 58% Full-Bleed Portrait Photo ── */
+.tbadge-photo {
+  position: relative;
+  width: 100%;
+  height: 58%;
+  /* Ultra-subtle cool studio backdrop keeps crisp separation even with white-bg ID photos */
+  background: linear-gradient(180deg, #f3f5f8 0%, #eaeef4 100%);
+  overflow: hidden;
+}
+
+.tbadge-photo__img {
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ── FRONT: Bottom 42% Authentic Tencent V-Post Green Block ── */
+.tbadge-green {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+  height: 42%;
+  padding: 18px 22px 16px;
+  background: linear-gradient(158deg, #06b259 0%, #009b4d 48%, #007d3e 100%);
+  color: #ffffff;
+}
+
+/* Crisp 1px seam highlight between photo and green block */
+.tbadge-green::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.tbadge-green__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tbadge-green__id {
+  font-family: var(--font-sans), "Inter", "Segoe UI", sans-serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+/* Authentic thin horizontal hairline across the color block (matches real Tencent badge) */
+.tbadge-green__divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.44);
+}
+
+.tbadge-green__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tbadge-green__name {
+  font-family: "PingFang SC", "Microsoft YaHei", var(--font-sans), sans-serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.tbadge-green__role {
+  font-family: "PingFang SC", "Microsoft YaHei", var(--font-sans), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.84);
+  white-space: nowrap;
+}
+
+.tbadge-green__logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 6px;
+}
+
+.tbadge-green__logo {
+  width: 132px;
+  height: 22px;
+  opacity: 0.96;
+}
+
+/* ── Dynamic Diagonal PVC Specular Sheen (no mix-blend-mode so preserve-3d never flattens) ── */
+.tbadge-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background-image: linear-gradient(
+    125deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.04) 64%,
+    transparent 78%
+  );
+}
+
+/* ── BACK FACE: Crisp Vector Info Sheet ── */
+.tbadge-back__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e6ebf1;
+}
+
+.tbadge-back__logo {
+  width: 108px;
+  height: 18px;
+}
+
+.tbadge-back__tag {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(0, 155, 77, 0.1);
+  color: #008542;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.tbadge-back__list {
+  display: grid;
+  gap: 0;
+  margin: 12px 0 14px;
+  padding: 0;
+}
+
+.tbadge-back__list > div {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.tbadge-back__list > div:last-child {
+  border-bottom: 0;
+}
+
+.tbadge-back__list dt {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #7c8999;
+}
+
+.tbadge-back__list dd {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #162130;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tbadge-back__id {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: #008a44 !important;
+  font-weight: 700 !important;
+}
+
+.tbadge-back__notice {
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f2faf5;
+  border: 1px solid #d5ecdf;
+  border-left: 3px solid #009b4d;
+}
+
+.tbadge-back__notice strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #007d3e;
+}
+
+.tbadge-back__notice p {
+  margin: 0;
+  font-size: 0.71rem;
+  line-height: 1.55;
+  color: #3a4a5e;
+}
+
+.tbadge-back__footer {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.tbadge-back__barcode {
+  width: 148px;
+  height: 22px;
+  color: #1a2433;
+}
+
+.tbadge-back__footer span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: #8895a7;
+}
+
+/* ── Grounded Soft Floor Shadow ── */
+.tbadge-shadow {
+  width: 196px;
+  height: 24px;
+  margin-top: 26px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.16) 0%, transparent 72%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* ── Quiet Hint Caption ── */
+.tbadge-hint {
+  margin-top: 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: rgba(27, 27, 27, 0.36);
+  pointer-events: none;
+}
+
+@media (max-width: 991px) {
+  .tbadge-stage {
+    min-height: 33rem;
+  }
+
+  .tbadge-rig {
+    margin-top: 96px;
+  }
+
+  .tbadge-strap {
+    height: 112px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tbadge-card {
+    width: 252px;
+    height: 400px;
+  }
+}

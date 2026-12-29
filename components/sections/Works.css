@@ -1,0 +1,176 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Minimalist Dark Editorial Methodology Section (#works)
+   Pure monochrome craft: 2-line manifesto + 3 crisp hairline pillars + portfolio CTA.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ops-works {
+  position: relative;
+  background:
+    radial-gradient(58% 46% at 50% 0%, rgba(255, 255, 255, 0.045) 0%, transparent 72%),
+    #0a0b0e;
+  color: #f5f5f7;
+  padding: clamp(6rem, 11vh, 8.8rem) 5.2vw clamp(5.5rem, 10vh, 8rem);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.ops-works__inner {
+  width: min(100%, 1520px);
+  margin: 0 auto;
+}
+
+/* ── Manifesto Header ── */
+.ops-works__manifesto {
+  text-align: center;
+  width: 100%;
+  margin: 0 auto clamp(3.2rem, 6vh, 4.6rem);
+}
+
+.ops-works__headline {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.44;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+@media (min-width: 769px) {
+  .ops-works__headline > span {
+    white-space: nowrap;
+  }
+}
+
+.ops-works__headline-sub {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ── 3 Clean Hairline Pillars (01 / 02 / 03) ── */
+.ops-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ops-pillar {
+  position: relative;
+  padding: 30px 28px 32px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.024);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ops-pillar::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.ops-pillar:hover {
+  background: rgba(255, 255, 255, 0.042);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.ops-pillar:hover::before {
+  opacity: 1;
+}
+
+.ops-pillar__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ops-pillar__title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.ops-pillar__num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.34);
+  transition: color 240ms ease;
+}
+
+.ops-pillar:hover .ops-pillar__num {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ops-pillar__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.78;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+/* ── Signature Bottom Portfolio Link ── */
+.ops-works__footer {
+  margin-top: clamp(3rem, 6vh, 4.2rem);
+  text-align: center;
+}
+
+.ops-works__footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.64);
+  text-decoration: none;
+  transition:
+    color 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ops-works__footer-link:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .ops-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .ops-works__manifesto {
+    text-align: left;
+  }
+}

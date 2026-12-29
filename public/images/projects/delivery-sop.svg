@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1f1a"/>
+      <stop offset="100%" stop-color="#13382c"/>
+    </linearGradient>
+    <radialGradient id="glow4" cx="32%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#0d1f1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g4)"/>
+  <rect width="800" height="1000" fill="url(#glow4)"/>
+  <text x="84" y="116" fill="#6ee7b7" font-family="monospace" font-size="20" letter-spacing="4">04 / FUNNEL &amp; SOP MANUAL</text>
+  <!-- Conversion Funnel -->
+  <g transform="translate(115, 195)">
+    <polygon points="0,0 570,0 505,115 65,115" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="2"/>
+    <polygon points="75,135 495,135 435,250 135,250" fill="#10b981" fill-opacity="0.34" stroke="#34d399" stroke-width="2"/>
+    <polygon points="145,270 425,270 375,385 195,385" fill="#10b981" fill-opacity="0.55" stroke="#a7f3d0" stroke-width="2"/>
+    <text x="285" y="66" text-anchor="middle" fill="#ecfdf5" font-family="monospace" font-size="22" font-weight="700">EXPOSURE · MEITUAN DIANJIN</text>
+    <text x="285" y="202" text-anchor="middle" fill="#ecfdf5" font-family="monospace" font-size="22" font-weight="700">STORE VISIT · VISUAL MENU</text>
+    <text x="285" y="338" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="28" font-weight="700">3,000+ / MO</text>
+  </g>
+  <text x="84" y="695" fill="#ecfdf5" font-family="monospace" font-size="38" font-weight="700">10 STORES · 8 FRANCHISE SOP</text>
+  <text x="84" y="738" fill="#6ee7b7" font-family="monospace" font-size="18" letter-spacing="2">MEITUAN + ELE.ME DUAL-PLATFORM SYSTEM</text>
+</svg>
