@@ -94,6 +94,11 @@ export const metadata: Metadata = {
     images: ["/images/portrait/dos-hero.png"],
   },
   icons: { icon: "/favicon.svg" },
+  verification: {
+    other: {
+      "bytedance-verification-code": "vqeCIYnbw0MOJvgI9JR9",
+    },
+  },
 };
 
 const STRUCTURED_DATA = {
