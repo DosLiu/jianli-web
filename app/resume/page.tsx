@@ -7,7 +7,7 @@ import { ResumeDocument } from "@/components/system/ResumeDocument";
 
 export default function ResumePage() {
   return (
-    <div className="pt-28 pb-16">
+    <div className="pt-24 sm:pt-28 pb-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 mb-8 no-print">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link

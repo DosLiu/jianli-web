@@ -179,6 +179,8 @@
 html {
   background: #ffffff;
   color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
   /* Lenis owns scroll-behavior; do NOT set scroll-behavior here */
 }
 
@@ -206,6 +208,13 @@ body {
 
 a, button, [role="button"] {
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+button, [role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -271,6 +280,7 @@ html.lenis body {
   inset: 0 0 auto;
   z-index: 999;
   color: #1b1b1b;
+  padding-top: env(safe-area-inset-top, 0px);
   /* Solid white bar — bazil 1:1. Stays visible regardless of section
      beneath (was transparent before, so dark sections like Works
      swallowed the nav text). No backdrop-filter — the Internships
@@ -988,29 +998,35 @@ html[data-theme="dark"] .bazil-hero__aspiration::after {
   color: #ffffff;
 }
 
-.bazil-cta--dark:hover {
-  background: #1b1b1b;
-  color: #ffffff;
-  padding-left: 1.55rem;
-  padding-right: 1.55rem;
-  box-shadow:
-    0 24px 28px rgb(27 27 27 / 0.18),
-    0 10px 12px rgb(27 27 27 / 0.12);
+.bazil-cta:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bazil-cta--dark:hover {
+    background: #1b1b1b;
+    color: #ffffff;
+    padding-left: 1.55rem;
+    padding-right: 1.55rem;
+    box-shadow:
+      0 24px 28px rgb(27 27 27 / 0.18),
+      0 10px 12px rgb(27 27 27 / 0.12);
+  }
+
+  .bazil-cta--ghost:hover {
+    background: #ffffff;
+    color: #1b1b1b;
+    padding-left: 1.55rem;
+    padding-right: 1.55rem;
+    box-shadow:
+      0 24px 28px rgb(27 27 27 / 0.08),
+      0 10px 12px rgb(27 27 27 / 0.08);
+  }
 }
 
 .bazil-cta--ghost {
   background: #ffffff;
   color: #1b1b1b;
-}
-
-.bazil-cta--ghost:hover {
-  background: #ffffff;
-  color: #1b1b1b;
-  padding-left: 1.55rem;
-  padding-right: 1.55rem;
-  box-shadow:
-    0 24px 28px rgb(27 27 27 / 0.08),
-    0 10px 12px rgb(27 27 27 / 0.08);
 }
 
 .intro-loader {
@@ -1315,55 +1331,113 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
   }
 
   .bazil-nav__inner {
-    height: 4.8rem;
+    height: 64px;
     min-height: 0;
-    padding: 0 6.2vw;
+    padding: 0 5.5vw;
   }
 
   .bazil-menu {
     display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.45rem;
+    border-radius: 999px;
+  }
+
+  .bazil-menu:active {
+    background: rgba(27, 27, 27, 0.06);
+    transform: scale(0.95);
+  }
+
+  .bazil-mobile-backdrop {
+    position: fixed;
+    top: calc(64px + env(safe-area-inset-top, 0px));
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 997;
+    background: rgba(15, 23, 42, 0.24);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
   }
 
   .bazil-mobile {
+    position: relative;
+    z-index: 998;
     display: flex;
     flex-direction: column;
     gap: 0;
-    margin: 1rem 6.2vw 0;
-    border-top: 1px solid #1b1b1b;
-    border-bottom: 1px solid #1b1b1b;
+    margin: 0;
+    padding: 0.35rem 5.5vw calc(1rem + env(safe-area-inset-bottom, 0px));
+    border-top: 0;
+    border-bottom: 1px solid rgba(27, 27, 27, 0.08);
     background: #ffffff;
+    box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.18);
   }
 
   .bazil-mobile__link {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 4.7rem;
-    border-bottom: 1px solid #1b1b1b;
-    font-size: 1.25rem;
+    min-height: 3.6rem;
+    border-bottom: 1px solid rgba(27, 27, 27, 0.08);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #1b1b1b;
+    transition: opacity 140ms ease, transform 140ms ease;
   }
 
-  .bazil-mobile__link:hover {
-    color: #1b1b1b;
+  .bazil-mobile__link:last-child {
+    border-bottom: 0;
+  }
+
+  .bazil-mobile__link:active {
+    opacity: 0.6;
+  }
+
+  .bazil-mobile__arrow {
+    color: rgba(27, 27, 27, 0.42);
+    font-size: 0.95rem;
   }
 
   .bazil-hero__stage {
-    padding-top: 8.8rem;
-    padding-bottom: 2rem;
-    padding-left: 5.2vw;
-    padding-right: 5.2vw;
+    min-height: 100svh;
+    padding-top: calc(5.6rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 0;
+    padding-left: 5.5vw;
+    padding-right: 5.5vw;
     justify-content: flex-start;
   }
 
   .bazil-hero__intro {
-    margin-top: 0;
-    margin-bottom: 0.7rem;
+    margin: 0 auto 1.1rem;
+    max-width: 24rem;
+    font-size: clamp(0.84rem, 3.6vw, 0.98rem);
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(27, 27, 27, 0.72);
     text-align: center;
+    text-wrap: balance;
     transform: none;
   }
 
   .bazil-hero__headline {
-    transform: translateY(0);
+    transform: none;
+  }
+
+  .bazil-hero__aspiration {
+    position: static;
+    transform: none;
+    margin-bottom: 0.75rem;
+    font-size: 0.82rem;
+    gap: 0.7rem;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+  }
+
+  .bazil-hero__aspiration::before,
+  .bazil-hero__aspiration::after {
+    width: 18px;
   }
 
   .bazil-hero__headline-ghost {
@@ -1371,14 +1445,16 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
   }
 
   .bazil-hero__line {
-    font-size: clamp(2.7rem, 10.9vw, 4.8rem);
-    letter-spacing: -0.055em;
-    padding: 0.08em 0.08em 0.12em;
+    font-size: clamp(2.85rem, 13.5vw, 4.6rem);
+    letter-spacing: -0.04em;
+    padding: 0.04em 0.04em 0.06em;
+    line-height: 0.98;
     scale: 1 1;
   }
 
   .bazil-hero__stage[data-lang="zh"] .bazil-hero__line {
-    font-size: clamp(2.7rem, 10.4vw, 4.6rem);
+    font-size: clamp(2.85rem, 13.5vw, 4.5rem);
+    line-height: 0.98;
   }
 
   .bazil-hero__bottom {
@@ -1389,17 +1465,25 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
     left: auto;
     right: auto;
     padding-inline: 0;
-    width: min(100%, 34rem);
-    margin: 1.2rem auto 0;
+    width: 100%;
+    max-width: 34rem;
+    margin: 1.1rem auto 0;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1.4rem;
+    gap: 0.8rem;
     text-align: center;
   }
 
   .bazil-hero__location {
     align-items: center;
+    text-align: center;
+  }
+
+  .bazil-hero__meta-value {
+    font-size: clamp(0.86rem, 3.6vw, 0.98rem);
+    color: rgba(27, 27, 27, 0.68);
+    min-height: 0;
   }
 
   .bazil-hero__meta-label,
@@ -1414,32 +1498,33 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
     bottom: auto;
     left: auto;
     translate: none;
-    flex-direction: column;
-    align-items: center;
-    margin: 2.1rem auto 0;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    width: min(100%, 21.5rem);
+    gap: 0.75rem;
+    margin: 1.35rem auto 0;
   }
 
   .bazil-hero__logos {
     width: 100%;
     flex-direction: column;
-    gap: 0.9rem;
-    justify-content: center;
-  }
-
-  .bazil-hero__logos {
     align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
   }
 
   .bazil-hero__logos-row {
     max-width: 100%;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.9rem 1.2rem;
+    gap: 0.65rem 1.05rem;
   }
 
   .bazil-hero__logo {
-    height: 16px;
-    max-width: min(30vw, 8.25rem);
+    height: 15px;
+    max-width: none;
+    opacity: 0.74;
   }
 
   .bazil-hero__logo-img {
@@ -1447,11 +1532,13 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
   }
 
   .bazil-cta {
-    width: min(100%, 16rem);
+    flex: 1 1 0;
+    width: auto;
     min-width: 0;
-    padding-top: 0.9rem;
-    padding-bottom: 0.9rem;
-    font-size: 1rem;
+    padding: 0.78rem 0.9rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    white-space: nowrap;
   }
 
   .bazil-hero__portrait {
@@ -1459,10 +1546,10 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
     position: relative;
     left: auto;
     bottom: auto;
-    width: min(92vw, 400px);
-    height: min(40vh, 380px);
-    margin: 2.2rem auto 0;
-    translate: 0 0;
+    width: min(100%, 330px);
+    height: clamp(260px, 38svh, 350px);
+    margin: 1.15rem auto 0;
+    translate: none;
   }
 }
 
@@ -1501,51 +1588,34 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
 }
 
 @media (max-width: 479px) {
-  .bingo-logo {
-    font-size: 3rem;
-  }
-
   .bazil-hero__stage {
-    padding-left: 6.2vw;
-    padding-right: 6.2vw;
+    padding-top: calc(5.2rem + env(safe-area-inset-top, 0px));
+    padding-left: 5.5vw;
+    padding-right: 5.5vw;
   }
 
   .bazil-hero__intro {
-    font-size: 1.17rem;
-  }
-
-  .bazil-hero__bottom {
-    margin-top: 1.05rem;
-    gap: 0;
-  }
-
-  .bazil-hero__line {
-    font-size: clamp(2.35rem, 10.5vw, 3.05rem);
-    line-height: 0.9;
-    scale: 1 1;
-  }
-
-  .bazil-hero__stage[data-lang="zh"] .bazil-hero__line {
-    font-size: clamp(2.2rem, 9.6vw, 2.8rem);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
   }
 
   .bazil-hero__line--outline {
-    -webkit-text-stroke-width: 1.1px;
+    -webkit-text-stroke-width: 1.05px;
   }
 
-  .bazil-hero__logos {
-    display: none;
+  .bazil-hero__logo {
+    height: 14px;
   }
 
   .bazil-hero__buttons {
-    margin-top: 1.45rem;
-    gap: 1rem;
+    margin-top: 1.2rem;
+    gap: 0.65rem;
   }
 
   .bazil-hero__portrait {
-    width: min(96vw, 410px);
-    height: min(42vh, 390px);
-    margin-top: 1.75rem;
+    width: min(100%, 300px);
+    height: clamp(240px, 36svh, 315px);
+    margin-top: 1rem;
   }
 }
 
@@ -1584,7 +1654,7 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
   min-height: 34rem;
   overflow: hidden;
   isolation: isolate;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .about-lanyard-scene::after {
@@ -1673,6 +1743,11 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
 }
 
 @media (max-width: 991px) {
+  .about-section {
+    min-height: 0;
+    padding: 4.2rem 5.5vw 4.2rem;
+  }
+
   .about-shell,
   .internships-workbench,
   .research-desk {
@@ -1680,7 +1755,7 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
   }
 
   .about-shell {
-    gap: 3.4rem;
+    gap: 2.2rem;
     min-height: 0;
   }
 
@@ -1690,8 +1765,8 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
 
   .about-lanyard-scene {
     width: min(100%, 34rem);
-    height: 40rem;
-    min-height: 40rem;
+    height: auto;
+    min-height: 0;
   }
 
   .about-copy {
@@ -1699,21 +1774,36 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
     max-width: 42rem;
     margin: 0 auto;
   }
+
+  .about-copy__headline[data-lang="zh"] {
+    font-size: clamp(1.55rem, 6.2vw, 2.05rem);
+    margin-bottom: 1.35rem;
+  }
+
+  .about-copy__p {
+    font-size: 0.94rem;
+    line-height: 1.82;
+  }
 }
 
 @media (max-width: 560px) {
   .about-section,
   .internships-section,
   .research-desk-section {
-    padding-right: 6.2vw;
-    padding-left: 6.2vw;
+    padding-right: 5.5vw;
+    padding-left: 5.5vw;
   }
 
   .about-lanyard-scene {
     width: 100%;
-    height: 34rem;
-    min-height: 34rem;
+    height: auto;
+    min-height: 0;
     margin-inline: 0;
+  }
+
+  .education-school__crest {
+    width: 48px;
+    height: 48px;
   }
 }
 
@@ -1932,12 +2022,45 @@ html[data-intro="running"]:not([data-intro-mounted="true"]) body::before {
 }
 
 @media (max-width: 640px) {
+  .resume-preview {
+    padding: env(safe-area-inset-top, 0px) 0 0;
+    align-items: flex-end;
+  }
+
   .resume-preview__shell {
-    max-height: 94vh;
+    width: 100%;
+    height: 92dvh;
+    max-height: 92dvh;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .resume-preview__top {
+    padding: 0.72rem 0.9rem;
+  }
+
+  .resume-preview__download {
+    font-size: 0.7rem;
+    padding: 0.36rem 0.65rem;
+    white-space: nowrap;
   }
 
   .resume-preview__body {
-    min-height: 60vh;
+    min-height: 0;
+  }
+
+  .resume-preview__body--sheet {
+    padding: 12px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .resume-sheet {
+    padding: 18px 15px;
+    border-radius: 10px;
+  }
+
+  .resume-preview__foot {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
   }
 }
 

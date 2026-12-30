@@ -89,14 +89,16 @@
   transition: opacity 280ms ease;
 }
 
-.ops-pillar:hover {
-  background: rgba(255, 255, 255, 0.042);
-  border-color: rgba(255, 255, 255, 0.18);
-  transform: translateY(-2px);
-}
+@media (hover: hover) and (pointer: fine) {
+  .ops-pillar:hover {
+    background: rgba(255, 255, 255, 0.042);
+    border-color: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+  }
 
-.ops-pillar:hover::before {
-  opacity: 1;
+  .ops-pillar:hover::before {
+    opacity: 1;
+  }
 }
 
 .ops-pillar__head {
@@ -166,11 +168,37 @@
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .ops-pillars {
-    grid-template-columns: 1fr;
+  .ops-works {
+    padding: 4.4rem 5.5vw 4.2rem;
   }
 
   .ops-works__manifesto {
     text-align: left;
+    margin-bottom: 2.2rem;
+  }
+
+  .ops-works__headline {
+    align-items: flex-start;
+    font-size: clamp(1.22rem, 5.2vw, 1.55rem);
+    line-height: 1.5;
+  }
+
+  .ops-pillars {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ops-pillar {
+    padding: 22px 20px 24px;
+    gap: 12px;
+  }
+
+  .ops-pillar__title {
+    font-size: 1.06rem;
+  }
+
+  .ops-pillar__desc {
+    font-size: 0.88rem;
+    line-height: 1.72;
   }
 }

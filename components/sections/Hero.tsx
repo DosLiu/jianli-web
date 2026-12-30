@@ -99,6 +99,9 @@ export function Hero() {
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     if (reduce) return;
+    if (typeof window !== "undefined" && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return;
+    }
 
     const rect = event.currentTarget.getBoundingClientRect();
     const target = event.target as HTMLElement | null;
@@ -226,33 +229,31 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.78, ease: [0.16, 1, 0.3, 1] }}
           className="bazil-hero__buttons"
         >
-          <button
-            type="button"
-            className="bazil-cta bazil-cta--dark"
-            onClick={() =>
-              window.dispatchEvent(new CustomEvent("bingo:resume:open"))
-            }
-            {...interactiveState("resume")}
-          >
-            <span className="hidden sm:inline">{copy.ctaPrimary}</span>
-            <span className="sm:hidden">{copy.mobilePrimary}</span>
-          </button>
-          <Link
-            className="bazil-cta bazil-cta--ghost"
-            href="/#contact"
-            {...interactiveState("contact")}
-            onClick={(e) => {
-              const target = document.getElementById("contact");
-              if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: "smooth", block: "start" });
-                history.pushState(null, "", "#contact");
+            <button
+              type="button"
+              className="bazil-cta bazil-cta--dark"
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent("bingo:resume:open"))
               }
-            }}
-          >
-            <span className="hidden sm:inline">{copy.ctaSecondary}</span>
-            <span className="sm:hidden">{copy.mobileSecondary}</span>
-          </Link>
+              {...interactiveState("resume")}
+            >
+              <span>{copy.ctaPrimary}</span>
+            </button>
+            <Link
+              className="bazil-cta bazil-cta--ghost"
+              href="/#contact"
+              {...interactiveState("contact")}
+              onClick={(e) => {
+                const target = document.getElementById("contact");
+                if (target) {
+                  e.preventDefault();
+                  target.scrollIntoView({ behavior: "smooth", block: "start" });
+                  history.pushState(null, "", "#contact");
+                }
+              }}
+            >
+              <span>{copy.ctaSecondary}</span>
+            </Link>
         </motion.div>
       </div>
     </section>

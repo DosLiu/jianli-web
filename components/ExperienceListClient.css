@@ -476,16 +476,55 @@ html[data-theme="dark"] .exp-page__footer-btn--dark:hover {
 
 /* ── Mobile / Narrow Screen ── */
 @media (max-width: 720px) {
+  .exp-page {
+    padding: calc(5.2rem + env(safe-area-inset-top, 0px)) 5.5vw calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .exp-page__title {
+    font-size: clamp(1.65rem, 7vw, 2.1rem);
+  }
+
   .exp-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .exp-timeline {
     padding-left: 0;
+    gap: 1.15rem;
   }
 
   .exp-timeline__rail,
   .exp-item__dot {
     display: none;
+  }
+
+  .exp-item {
+    padding: 1.25rem 1.15rem;
+    border-radius: 14px;
+  }
+
+  .exp-item__role {
+    text-wrap: pretty;
+  }
+
+  .exp-item__highlight {
+    font-size: 0.82rem;
+    padding: 8px 12px 8px 18px;
+  }
+
+  .exp-item__bullets li {
+    font-size: 0.87rem;
+    line-height: 1.7;
+  }
+
+  .exp-page__footer {
+    gap: 10px;
+  }
+
+  .exp-page__footer-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 0.84rem;
   }
 }

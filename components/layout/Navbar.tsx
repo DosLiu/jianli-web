@@ -94,48 +94,59 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((open) => !open)}
         >
-          {mobileOpen ? <X className="h-7 w-7" /> : <Menu className="h-8 w-8" />}
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </nav>
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
-            transition={{ duration: 0.22 }}
-            className="bazil-mobile"
-          >
-            {NAV_ITEMS.map((item) =>
-              item.external ? (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bazil-mobile__link"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <span>{item.label}</span>
-                  <span aria-hidden>↗</span>
-                </a>
-              ) : (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="bazil-mobile__link"
-                  onClick={(e) => {
-                    if (smoothScrollToHash(item.href)) e.preventDefault();
-                    setMobileOpen(false);
-                  }}
-                >
-                  <span>{item.label}</span>
-                  <span aria-hidden>→</span>
-                </Link>
-              ),
-            )}
-          </motion.div>
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="bazil-mobile-backdrop"
+              aria-hidden
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="bazil-mobile"
+            >
+              {NAV_ITEMS.map((item) =>
+                item.external ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bazil-mobile__link"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <span>{item.label}</span>
+                    <span className="bazil-mobile__arrow" aria-hidden>↗</span>
+                  </a>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="bazil-mobile__link"
+                    onClick={(e) => {
+                      if (smoothScrollToHash(item.href)) e.preventDefault();
+                      setMobileOpen(false);
+                    }}
+                  >
+                    <span>{item.label}</span>
+                    <span className="bazil-mobile__arrow" aria-hidden>→</span>
+                  </Link>
+                ),
+              )}
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

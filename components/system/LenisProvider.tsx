@@ -6,7 +6,9 @@ import Lenis from "lenis";
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    const isCoarseTouch = window.matchMedia("(pointer: coarse)").matches;
+    // Let mobile phones use native iOS/Android momentum scrolling (zero idle RAF loop)
+    if (reduce || isCoarseTouch) return;
 
     const lenis = new Lenis({
       lerp: 0.1,

@@ -278,7 +278,8 @@ export function TencentBadge({
     const shadow = shadowRef.current;
 
     if (strap) {
-      const dy = Math.max(44, 134 + p.y);
+      const baseLen = (rig?.offsetTop || 120) + 14;
+      const dy = Math.max(44, baseLen + p.y);
       const angle = (-Math.atan2(p.x, dy) * 180) / Math.PI;
       const len = Math.hypot(p.x, dy);
       strap.style.height = `${len.toFixed(2)}px`;
@@ -429,12 +430,17 @@ export function TencentBadge({
   };
 
   const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0 && e.pointerType === "mouse") return;
-    e.preventDefault();
+    const isMouse = e.pointerType === "mouse";
+    if (isMouse && e.button !== 0) return;
+    // Never preventDefault on touchstart/pointerdown so vertical page scrolling stays 100% native
+    if (isMouse) {
+      e.preventDefault();
+    }
 
     const p = phys.current;
     const now = performance.now();
-    p.dragging = true;
+    let touchAxis: "undecided" | "horizontal" | "vertical" = isMouse ? "horizontal" : "undecided";
+    p.dragging = isMouse;
     p.startX = e.clientX;
     p.startY = e.clientY;
     p.baseX = p.x;
@@ -445,13 +451,34 @@ export function TencentBadge({
     p.throwVx = 0;
     p.throwVy = 0;
     p.moved = false;
-    setDragging(true);
-    ensureLoop();
+    if (isMouse) {
+      setDragging(true);
+      ensureLoop();
+    }
 
     const onMove = (ev: PointerEvent) => {
       const dx = ev.clientX - p.startX;
       const dy = ev.clientY - p.startY;
-      if (Math.hypot(dx, dy) > 8) {
+      const dist = Math.hypot(dx, dy);
+
+      if (!isMouse) {
+        if (touchAxis === "undecided") {
+          if (dist < 10) return;
+          if (Math.abs(dy) >= Math.abs(dx) * 0.9) {
+            // Vertical scroll intent: release control to native browser scroll
+            touchAxis = "vertical";
+            p.moved = true;
+            cleanup(false);
+            return;
+          }
+          touchAxis = "horizontal";
+          p.dragging = true;
+          setDragging(true);
+        }
+        if (touchAxis !== "horizontal") return;
+      }
+
+      if (dist > 8) {
         p.moved = true;
       }
       const t = performance.now();
@@ -462,8 +489,8 @@ export function TencentBadge({
       p.lastClientY = ev.clientY;
       p.lastTime = t;
 
-      p.tx = rubberband(p.baseX + dx, 220, 0.78);
-      p.ty = rubberband(p.baseY + dy, 135, 0.65);
+      p.tx = rubberband(p.baseX + dx, isMouse ? 220 : 120, 0.78);
+      p.ty = isMouse ? rubberband(p.baseY + dy, 135, 0.65) : 0;
       ensureLoop();
     };
 
@@ -479,7 +506,7 @@ export function TencentBadge({
       p.ty = 0;
       // Hand off release throw velocity into pendulum spring
       p.vx = Math.max(-1200, Math.min(1200, p.throwVx * 0.55));
-      p.vy = Math.max(-900, Math.min(900, p.throwVy * 0.45));
+      p.vy = isMouse ? Math.max(-900, Math.min(900, p.throwVy * 0.45)) : 0;
       setDragging(false);
       ensureLoop();
 
@@ -498,7 +525,7 @@ export function TencentBadge({
   };
 
   const handleCardHoverMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (phys.current.dragging || !cardRef.current) return;
+    if (e.pointerType !== "mouse" || phys.current.dragging || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;

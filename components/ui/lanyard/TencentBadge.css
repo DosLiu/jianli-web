@@ -16,7 +16,7 @@
   perspective: 1300px;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 /* ── V-Post Green Woven Lanyard Strap ── */
@@ -97,6 +97,13 @@
   cursor: grab;
   outline: none;
   border-radius: 15px;
+  touch-action: pan-y;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tbadge-card {
+    touch-action: none;
+  }
 }
 
 .tbadge-stage[data-dragging="true"] .tbadge-card {
@@ -417,21 +424,42 @@
 
 @media (max-width: 991px) {
   .tbadge-stage {
-    min-height: 33rem;
+    min-height: 0;
+    padding-bottom: 0.4rem;
   }
 
   .tbadge-rig {
-    margin-top: 96px;
+    margin-top: 76px;
   }
 
   .tbadge-strap {
-    height: 112px;
+    height: 90px;
+  }
+
+  .tbadge-shadow {
+    margin-top: 18px;
   }
 }
 
 @media (max-width: 480px) {
   .tbadge-card {
-    width: 252px;
-    height: 400px;
+    width: 244px;
+    height: 386px;
+  }
+
+  .tbadge-green {
+    padding: 15px 18px 14px;
+  }
+
+  .tbadge-green__id {
+    font-size: 1.24rem;
+  }
+
+  .tbadge-green__name {
+    font-size: 0.94rem;
+  }
+
+  .tbadge-green__role {
+    font-size: 0.68rem;
   }
 }
